@@ -10,6 +10,11 @@ Użycie:
 --pomin   usuwa sekcje o podanych nagłówkach (np. "Pliki")
 --zamien  zamienia tekst przed konwersją (można podać wiele razy)
 --tytul   dodaje na początku tabelę tytułową (imię, album, data… do uzupełnienia)
+
+Znacznik !RECZNIE! oznacza miejsca do zrobienia ręcznie (duży fioletowy napis RĘCZNIE):
+    !RECZNIE! opis na początku akapitu  -> wyróżniony akapit z opisem
+    … tekst !RECZNIE! tekst …           -> sam napis w środku zdania
+Puste pola tabeli tytułowej (oprócz „Ocena”) dostają ten napis automatycznie.
 """
 import argparse, base64, html, io, os, re, shutil, subprocess, tempfile
 
@@ -19,6 +24,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image
 
+FIOLET = "#7030A0"
+RECZNIE = f'<font color="{FIOLET}"><span style="font-size: 20pt; color: {FIOLET}"><b>RĘCZNIE</b></span></font>'
 BUILD = os.path.expanduser("~/.var/app/org.libreoffice.LibreOffice/cache/md_do_sprawozdania")
 SZER_MAX = 620          # px – szerokość tekstu na stronie A4
 
@@ -125,12 +132,16 @@ tresc_html = re.sub(r'<p><img alt="([^"]*)" src="([^"]+)" ?/?></p>', obrazek, tr
 tresc_html = re.sub(r'<img alt="([^"]*)" src="(?!data:)([^"]+)" ?/?>', obrazek, tresc_html)
 tresc_html = tresc_html.replace("<table>", '<table border="1" cellpadding="4" cellspacing="0" width="100%">')
 tresc_html = tresc_html.replace("</table>", "</table><p></p>")
+tresc_html = re.sub(r"<p>!RECZNIE!\s*(.*?)</p>",
+                    lambda m: f'<p>{RECZNIE}&nbsp;&nbsp;<font color="{FIOLET}"><b>{m.group(1)}</b></font></p>',
+                    tresc_html, flags=re.S)
+tresc_html = tresc_html.replace("!RECZNIE!", RECZNIE)
 
 naglowek = ""
 if args.tytul:
-    pola = ["Temat", "Imię i nazwisko", "Nr albumu", "Kierunek oraz rok", "Data zajęć", "Prowadzący", "Ocena"]
+    pola = ["Temat", "Imię i nazwisko", "Nr albumu", "Grupa dziekańska", "Kierunek oraz rok", "Data zajęć", "Prowadzący", "Ocena"]
     wiersze = "".join(
-        f'<tr><td width="30%" bgcolor="#EAF0FA"><b>{p}</b></td><td>{html.escape(args.tytul) if p == "Temat" else "&nbsp;"}</td></tr>'
+        f'<tr><td width="30%" bgcolor="#EAF0FA"><b>{p}</b></td><td>{html.escape(args.tytul) if p == "Temat" else ("&nbsp;" if p == "Ocena" else RECZNIE)}</td></tr>'
         for p in pola)
     naglowek = (f'<p align="center"><b>{html.escape(args.przedmiot)}</b></p>'
                 f'<table border="1" cellpadding="6" cellspacing="0" width="100%">{wiersze}</table><p>&nbsp;</p>')

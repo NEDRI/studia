@@ -25,6 +25,10 @@ NE555 zawiera dzielnik z trzech rezystorów 5 kΩ, dwa komparatory, przerzutnik 
 
 Piny 2 i 6 są zwarte i dołączone do kondensatora C. Ra jest między Vcc a pinem 7, a Rb między pinem 7 a C.
 
+![Schemat generatora astabilnego 555](schematy/schemat_555.png)
+
+!RECZNIE! Sprawdzić, czy schemat zgadza się z układem zbudowanym w sali (np. czy był kondensator 10 nF na pinie 5); w razie potrzeby poprawić albo wkleić zdjęcie płytki.
+
 1. **Ładowanie** (wyjście = 1, DISCH zatkany): C ładuje się z Vcc przez **Ra + Rb**, od 1/3 Vcc do 2/3 Vcc.
 2. Przy U_C = 2/3 Vcc komparator górny zeruje przerzutnik. Wyjście przechodzi w 0, a DISCH zaczyna przewodzić.
 3. **Rozładowanie** (wyjście = 0): C rozładowuje się przez **Rb** do pinu 7 (masa), od 2/3 Vcc do 1/3 Vcc.
@@ -74,6 +78,8 @@ Górny wykres: napięcie na C, które w stanie ustalonym oscyluje między 1/3 a 
 
 ## Pomiary (do uzupełnienia)
 
+!RECZNIE! Pomiary na oscyloskopie w sali: zmierzyć T i tH dla każdego zestawu, wpisać jednostki i uzupełnić puste kolumny tabeli.
+
 Na oscyloskopie (kanał 1: pin 3, kanał 2: pin 2/6) odczytać okres T i czas stanu wysokiego tH. Następnie policzyć $f = 1/T$, $D = t_H/T$ i błąd względny $\delta = \frac{x_{pom} - x_{wzór}}{x_{wzór}}\cdot 100\,\%$.
 
 | Lp. | Ra | Rb | C | T [ ] | tH [ ] | f = 1/T | D = tH/T | f wzór | δf | D wzór | δD |
@@ -85,7 +91,9 @@ Na oscyloskopie (kanał 1: pin 3, kanał 2: pin 2/6) odczytać okres T i czas st
 
 ## Wnioski (do skorygowania po pomiarach)
 
+!RECZNIE! Po pomiarach poprawić wnioski i wpisać, jaki błąd wyszedł.
+
 - Układ 555 z elementami Ra, Rb i C generuje przebieg prostokątny. Częstotliwość i wypełnienie zależą tylko od Ra, Rb i C, nie od napięcia zasilania.
 - Wzory $f = 1{,}44/((R_a+2R_b)C)$ i $D = (R_a+R_b)/(R_a+2R_b)$ wynikają bezpośrednio z ładowania i rozładowania C między progami 1/3 i 2/3 Vcc. Symulacja potwierdza je z dokładnością do zaokrąglenia stałej (0,2 %).
-- Różnice między pomiarem a wzorem wynikają głównie z tolerancji elementów: kondensatory elektrolityczne mają zwykle ±20 %, rezystory ±5 % (lub ±1 %). Mniejszy wpływ mają rezystancja nasycenia tranzystora DISCH, prąd upływu kondensatora i, przy wyższych częstotliwościach, czasy przełączania samego 555. *(Tu wpisać, jaki błąd wyszedł w pomiarach.)*
+- Różnice między pomiarem a wzorem wynikają głównie z tolerancji elementów: kondensatory elektrolityczne mają zwykle ±20 %, rezystory ±5 % (lub ±1 %). Mniejszy wpływ mają rezystancja nasycenia tranzystora DISCH, prąd upływu kondensatora i, przy wyższych częstotliwościach, czasy przełączania samego 555. !RECZNIE! *(Tu wpisać, jaki błąd wyszedł w pomiarach.)*
 - W tym układzie wypełnienie jest zawsze większe niż 50 %. Aby otrzymać D ≤ 50 %, trzeba zmienić układ, np. dodać diodę równolegle do Rb.

@@ -4,6 +4,25 @@
 
 Oznaczenia: $\overline{A}$ – negacja, $\cdot$ – AND (iloczyn, często pomijany: $AB = A\cdot B$), $+$ – OR, $\oplus$ – XOR. W Simulinku etykiety bloków zapisują negację jako `¬`, np. `¬A·B` $=\overline{A}\cdot B$.
 
+## Cel ćwiczenia
+
+Celem ćwiczenia było uproszczenie wyrażeń logicznych przy użyciu praw algebry Boole'a, zbudowanie bramek z ograniczonego zestawu elementów oraz sprawdzenie w Matlab/Simulink, że układ pierwotny i uproszczony realizują tę samą funkcję.
+
+## Wstęp teoretyczny (skrót)
+
+Algebra Boole'a opisuje działania na zmiennych przyjmujących wartości 0 i 1: sumę logiczną (OR, $+$), iloczyn logiczny (AND, $\cdot$) i negację (NOT, $\overline{A}$). Do upraszczania wyrażeń używa się jej praw:
+
+| Prawo | Postać dla sumy | Postać dla iloczynu |
+|---|---|---|
+| element neutralny | $A + 0 = A$ | $A \cdot 1 = A$ |
+| dopełnienie | $A + \overline{A} = 1$ | $A \cdot \overline{A} = 0$ |
+| idempotentność | $A + A = A$ | $A \cdot A = A$ |
+| pochłanianie | $A + AB = A$ | $A(A + B) = A$ |
+| rozdzielność | $A(B + C) = AB + AC$ | $A + BC = (A + B)(A + C)$ |
+| prawa De Morgana | $\overline{A + B} = \overline{A}\cdot\overline{B}$ | $\overline{A \cdot B} = \overline{A} + \overline{B}$ |
+
+Prostsze wyrażenie oznacza mniej bramek, mniejsze opóźnienie i niższy koszt układu. Bramki NAND i NOR są funkcjonalnie pełne: z samych NAND (albo samych NOR) można zbudować każdą funkcję logiczną. Równoważność dwóch układów sprawdza się, porównując ich wyjścia bramką XOR dla wszystkich kombinacji wejść – XOR = 0 oznacza takie same wyniki.
+
 ## Pliki
 
 | Plik | Zawartość |
