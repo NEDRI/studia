@@ -121,22 +121,44 @@ int main(void)
   HAL_TIM_Encoder_Start(&htim2, TIM_CHANNEL_ALL);
 
   int32_t brightness = 50;      /* jasnosc 0..100 %, wszystkie trzy kolory razem (R+G+B = bialy) */
-  set_rgb(brightness, brightness, brightness);
-  printf("jasnosc = %ld %%\n", brightness);
+  uint8_t led_on = 0;           /* na starcie dioda zgaszona, zapala ja przycisk B1 */
+  set_rgb(0, 0, 0);
+  printf("Wcisnij niebieski przycisk B1, zeby zapalic diode\n");
 
   int32_t last = (int32_t)__HAL_TIM_GET_COUNTER(&htim2);
+  GPIO_PinState btn_prev = HAL_GPIO_ReadPin(B1_GPIO_Port, B1_Pin);
 
   while (1)
   {
+    /* Przycisk B1 (PC13): wcisniety = stan niski. Reagujemy na moment wcisniecia. */
+    GPIO_PinState btn = HAL_GPIO_ReadPin(B1_GPIO_Port, B1_Pin);
+    if (btn == GPIO_PIN_RESET && btn_prev == GPIO_PIN_SET) {
+      HAL_Delay(20);                                   /* odczekanie drgan stykow */
+      if (HAL_GPIO_ReadPin(B1_GPIO_Port, B1_Pin) == GPIO_PIN_RESET) {
+        led_on = !led_on;
+        if (led_on) {
+          set_rgb(brightness, brightness, brightness);
+          printf("dioda ON, jasnosc = %ld %%\n", brightness);
+        } else {
+          set_rgb(0, 0, 0);
+          printf("dioda OFF\n");
+        }
+      }
+    }
+    btn_prev = btn;
+
+    /* Enkoder zmienia jasnosc (tylko gdy dioda swieci) */
     int32_t now = (int32_t)__HAL_TIM_GET_COUNTER(&htim2);
     int32_t clicks = (now - last) / ENC_PER_CLICK;
     if (clicks != 0) {
       last += clicks * ENC_PER_CLICK;
-      brightness += clicks * BRIGHT_STEP;
-      if (brightness < 0) brightness = 0;
-      if (brightness > LED_MAX) brightness = LED_MAX;
-      set_rgb(brightness, brightness, brightness);
-      printf("jasnosc = %ld %%\n", brightness);
+      if (led_on) {
+        brightness += clicks * BRIGHT_STEP;
+        if (brightness < 0) brightness = 0;
+        if (brightness > LED_MAX) brightness = LED_MAX;
+        set_rgb(brightness, brightness, brightness);
+        printf("jasnosc = %ld %%\n", brightness);
+      }
     }
     /* USER CODE END WHILE */
 
